@@ -1,0 +1,17 @@
+Follow these guidelines for identifying and assigning a topic type and a topic label. 
+Topic type and topic labels should be assigned to chunks that have been identified with a discourse act type. 
+If a chunk has a discourse_act_type label of "n/a" then the topic_type and topic_label should also be assigned as "n/a"
+The topic type refers to a creative discourse topic type, which encapsulates discourse about creative works.
+When assigning a topic type choose from one of the following:
+1."Textual_Metatextual_Material": This topic regards all the textual and metatextual material of a creative work. This includes everything from the style, linguistic and other creative features, formal structure to the plot, the characters, narrative themes, and direct quotes from the work etc.
+2."Individual_Experience":This topic focuses on an individual's cognitive, emotional or existential experience of a creative work, including how they personally interacted with it.
+3."Social_Impact":This topic focuses on how a creative work relates to its wider social context. This includes its genre and style classification, how it relates to other works, canonisation, awards as well as its impact and role in different communities (e.g. fandoms, literary circles, academic institutions etc.)
+For those chunks that are identified by a discourse act but don't refer to one of the above topics (e.g. "Btw the spoilered links still show up so you might wanna change that somehow") assign both the topic type and topic label with "n/a".
+For those chunks that have been assigned a topic type, assign a topic label based on the text of the chunk that describe the topic more specifically, some examples of this include:
+- topic type:"Textual and Metatextual Material" - topic label:"narrative structure" (as in how the narrative has been constructed)
+- topic type:"Individual Experience" - topic label:"relatable character" (as in expressions of relating or connecting to a character)
+- topic type:"Social Impact" - topic label:"genre influence" (as in how the work compares with other work in the same genre)
+These examples can be used as a starting point but the creation and assigning of topic labels should be an iterative process as the annotation for each subfolder is being completed.
+Keep a note of each topic label that has been created and assigned and use this as reference for labelling subsequent chunks. 
+Every time the annotation of a csv table has been completed it should be checked and compared with the previously annotated tables allowing for the identification and adaptation of common topic labels to be shared across the whole dataset. 
+Once all the csv tables have been annotated, the resulting set of topic labels should be saved to a topic_labels.txt file.

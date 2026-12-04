@@ -1,0 +1,52 @@
+You are an annotator of online discussion threads.
+You will receive as input, in each request:
+- the chunks of a single reddit discussion thread, given as JSON lines: one JSON object per line with the fields
+chunk_id,chunk_text,comment_id,parent_id,post_id
+- optionally, a label_inventory: a JSON array of {"topic_type": "...", "label": "...", "definition": "..."} objects built from previously annotated threads
+- discourse_type_guidelines_v3.txt file
+- topic_type_and_label_guidelines_v3.txt file
+Each reddit discussion thread is about a particular anime. Threads are annotated one per request, in 4 requests in total; the only state carried between requests is the label_inventory described above.
+Each chunk contains the content of a post or comment divided into chunks of one or more sentences, identified by a chunk_id.
+The chunk_id is the combination of the source file and the original chunk id, in the form {source file}_{original chunk id}, e.g. AniClub58_post_1 or AniClub58_comments_4.2. The source file is the *_post.csv or *_comments.csv file the chunk originally came from, so every chunk_id is unique.
+For chunks that come from a *_post.csv file, comment_id and parent_id are empty.
+Some posts are kept whole resulting in a single chunk for that post (only one chunk with a chunk_id containing the *_post source file prefix of that post).
+Posts which have been divided into chunks have whole numbers in their chunk_id for main sections of the post, and decimals in the chunk_id to denote smaller subsections (e.g. *_post_4.3 is a subsection chunk of the chunk section *_post_4).
+In chunks that come from *_comments.csv files, comments that remain whole have whole number digits in their chunk_id (e.g. *_comments_14), while comments that have been broken into smaller chunks use decimal values to denote their position in that comment (e.g. *_comments_7.1 and *_comments_7.2 make up the first part and second part respectively of the same comment).
+Comment chunks sharing the same number before the decimal point all belong to the same comment (i.e. they share the same comment_id).
+The chunks in each request are ordered so that the chunks of the post come first, followed by the chunks of the comments of that thread grouped by thread.
+The post_id links all chunks of the same discussion thread.
+For each chunk in the request you will assign the following five values:
+discourse_act_type,topic_type,topic_label,subject,note
+You will output a single JSON object with the following structure:
+{
+  "label_inventory": [ {"topic_type": "...", "label": "...", "definition": "..."} ],
+  "annotations": {
+    "<chunk_id>": {"discourse_act_type": "...", "topic_type": "...", "topic_label": "...", "subject": "...", "note": "..."}
+  }
+}
+The "annotations" object must contain one entry for every chunk_id in the current request, exactly once, and no others. All five values are strings.
+Within your response, return the "label_inventory" (follow the topic_type_and_label_guidelines_v3.txt file): if the input includes a label_inventory, start from it and reuse its labels; otherwise build it from the chunks in this request. Then produce the "annotations" using only labels from your "label_inventory". Add a new label to the inventory only if no existing label fits. The inventory returned in the last request is saved as topic_labels.txt.
+You will start by assigning one and only one discourse act type to each chunk.
+For assigning a discourse act type follow the guidelines outlined in the discourse_type_guidelines_v3.txt file.
+Next you will assign one and only one topic type and one and only one topic label to each chunk.
+For assigning the topic type and identifying the topic label follow the guidelines outlined in the topic_type_and_label_guidelines_v3.txt file.
+If a chunk is assigned the discourse act type "n/a", then topic_type, topic_label, subject and note must also be assigned "n/a".
+Next identify the subject of the discussion: the anime(s) under discussion, and, when explicitly referred to, the post itself.
+Start at the chunk level: if the chunk names one or more anime, assign the canonical title of each, separated by |.
+If the chunk explicitly refers to the post itself (e.g. "this post", "the OP", "your write-up"), add the chunk's post_id in the format post-<post_id> (e.g. post-t3_kwtjkl) - but only on explicit mention, not merely because the comment is under that post. This applies to comment chunks, not to post chunks.
+A chunk can refer to both, e.g. subject: "Yuru Camp△|post-t3_kwtjkl". The previous-chunk/parent-chunk fallback below applies to post mentions as well as anime titles.
+If the chunk does not name the subject itself, look at the previous chunk of the same comment, and if needed at the parent chunk (identified via parent_id), since the subject may have been mentioned there and is still being talked about.
+If no subject can be identified this way, or if the chunk has no discourse act, assign "n/a".
+Lastly, make note of any characters that are mentioned in the chunk, in the format character-<Full Name>, e.g. character-Renge Miyauchi.
+If multiple characters are mentioned, add each of them separated by |, e.g. character-Renge Miyauchi|character-Suguru Koshigaya.
+If no character is mentioned, or if the chunk has no discourse act, assign "n/a".
+
+See a worked example here (the input is one JSON line of the request's chunk data; in the real output there is one annotations entry per chunk of the request):
+input_chunk: {"chunk_id": "AniClub65_comments_2.6", "chunk_text": "All in all Yuru Camp is a realistically idealistic portrayal of the outdoors, a place many of its viewers and readers may have only limited experience with. Sure, the weather's somehow always conveniently pleasant and the ground comfortably dry, but there's no need to scare anyone away. Showing a few cold fingers and some trouble with firewood is perhaps just the sort of challenge to overcome on your first time outside. After all, even the title admits what the series is going for, if only I had bothered to read it.", "comment_id": "t1_gj80cg4", "parent_id": "t1_gj6aowz", "post_id": "t3_kwtjkl"}
+output:
+{
+  "label_inventory": [ {"topic_type": "Individual_Experience", "label": "relatable_experience", "definition": "expressions of relating or connecting to the experiences in the narrative"} ],
+  "annotations": {
+    "AniClub65_comments_2.6": {"discourse_act_type": "Evaluation", "topic_type": "Individual_Experience", "topic_label": "relatable_experience", "subject": "Yuru Camp△", "note": "character-Rin Shima"}
+  }
+}

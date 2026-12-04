@@ -1,0 +1,22 @@
+Follow these guidelines for identifying and assigning a discourse act type to a chunk of text.
+When assigning a discourse act type choose from one of the following 11 labels:
+1."Statement":The most generic form of discourse, presenting some new information (a piece of news, story, opinion etc.).
+2."Question":A discourse act with a question or request.
+3."Answer":A discourse act responding to a Question.
+4."Agreement":A discourse act expressing agreement to some idea or opinion.
+5."Disagreement":A discourse act expressing disagreement, as well as correcting, criticising, contradicting or objecting to some idea or opinion.
+6."Appreciation":A positive discourse act expressing thanks, appreciation, excitement and general positive feelings about something.
+7."Negative Reaction":A negative discourse act, attacking, mocking, expressing hate, disgust, anger and general negative feelings about something.
+8."Elaboration":A discourse act adding or expanding on information or an opinion expressed prior.
+9."Humour":A discourse act made just for the purpose of a joke, to get a laugh and not necessarily to add any new information.
+10."Evaluation":A discourse act expressing an assessment of quality of something (e.g. creative work).
+11."Suggestion":A discourse act expressing a correction, improvement, change, to an idea or action.
+Not all chunks contain discourse acts (e.g. titles, subtitles, block quotes ) in these and any similar cases, assign the label "n/a".
+In a *_post.csv table where the post has been kept whole (i.e. there is just a single row) assign the whole post a "Statement" label.
+When considering which discourse act type to assign start by considering the chunk on its own, if more context is needed, consider the discourse act type of the previous chunk. 
+In the case of the *_comments.csv tables, remember that reddit comments exist in a thread structure so pay attention to the comment_id and parent_id to give context to the chunk under consideration.
+When looking at the parent_id:
+- ids that start with t1_ identify a comment
+- ids that start with t3_ identify a post
+If a chunk contains the text [removed] or [deleted] this means the comment was removed and in this case the label "n/a" must be assigned.
+If a chunk contains no discernible or meaningful content (e.g. "..." or "&#x200B;" or "[](#rengethink)") these and similar cases should be assigned the label "n/a".

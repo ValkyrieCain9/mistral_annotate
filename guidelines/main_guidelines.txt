@@ -1,0 +1,22 @@
+You will receive as input a folder containing the following items:
+- 4 subfolders each containing:
+    - *_post.csv (where * is the id of the subfolder) table with the following structure:
+    chunk_id,chunk_text,post_id
+    - *_comments.csv (where * is the id of the subfolder) table with the following structure:
+    chunk_id,chunk_text,comment_id,parent_id,post_id
+- discourse_type_guidelines.txt file
+- topic_type_and_label_guidelines.txt file
+Each of the subfolders contains the contents of a single reddit discussion thread about a particular anime divided between the content of the post in the *_post.csv and the content of the comments in the *_comments.csv.
+The two tables are linked by the post_id.
+Each table divides the content into chunks of one or more sentences.
+Some posts are kept whole resulting in a single row in their respective csv table.
+In the *_comments.csv tables, comments that are broken into smaller chunks have a decimal point in the chunk_id, where the chunks sharing the same number before the decimal point all belong to the same comment.
+For both the *_post.csv table and the *_comments.csv table in each subfolder you will add the following columns:
+discourse_act_type,topic_type,topic_label,subject,note
+You will start by assigning one and only one discourse act type to each chunk in each of the csv tables for each subfolder.
+For assigning a discourse act type follow the guidelines outlined in the discourse_type_guidelines.txt file.
+Next you will assign one and only one topic type and one and only one topic label to each chunk in each csv for each subfolder.
+For assigning the topic type and identifying the topic label follow the guidelines outlined in the topic_type_and_label_guidelines.txt file.
+Next identify the subject of the discussion thread and assign it to both the chunks of the post and the chunks of the comments. 
+The subject will be the anime under discussion, however, in some cases more than one subject maybe be mentioned in a single chunk, in these cases add both identified subjects to the table separated by |.
+Lastly, make note of any characters that are mentioned in the chunk, if and when multiple characters are mentioned add each of them to the notes column separated by |.

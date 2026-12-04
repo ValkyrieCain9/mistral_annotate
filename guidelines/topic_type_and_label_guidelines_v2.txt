@@ -1,0 +1,19 @@
+Follow these guidelines for identifying and assigning a topic type and a topic label.
+Topic type and topic labels should be assigned to chunks that have been identified with a discourse act type.
+If a chunk has a discourse_act_type label of "n/a" then the topic_type and topic_label should also be assigned as "n/a"
+The topic type refers to a creative discourse topic type, which encapsulates discourse about creative works.
+When assigning a topic type choose from one of the following:
+1."Textual_and_Metatextual_Material": This topic regards all mentions of the textual and metatextual material of a creative work. This includes everything from the style, linguistic and other creative features, formal structure to the plot, the characters, narrative themes, formalised style, and direct quotes from the work etc.
+2."Individual_Experience":This topic focuses on an individual's cognitive, emotional or existential experience of a creative work, including how they personally interacted with it. This can also include mentions of textual and metatextual material but only in relation to how the individual personally connected to it.
+3."Social_Impact":This topic focuses on how a creative work relates to its wider social context. This includes its genre and style classification, how it relates to other works, canonisation, awards as well as its impact and role in different communities (e.g. fandoms, literary circles, academic institutions etc.)
+For those chunks that are identified by a discourse act but don't refer to one of the above topics (e.g. "Btw the spoilered links still show up so you might wanna change that somehow") assign both the topic type and topic label with "n/a".
+For those chunks that have been assigned a topic type, assign a topic label based on the text of the chunk that describe the topic more specifically, some examples of this include:
+- topic type:"Textual_and_Metatextual_Material" - topic label:"narrative structure" (as in how the narrative has been constructed)
+- topic type:"Individual_Experience" - topic label:"relatable character" (as in expressions of relating or connecting to a character)
+- topic type:"Social_Impact" - topic label:"genre influence" (as in how the work compares with other work in the same genre)
+These examples can be used as a starting point for the labels you create.
+Scan all the chunks in the table first. From the topics you find across the whole table (starting from the examples above), build the "label_inventory" of your response: the complete list of topic labels you will use, grouped by topic type, each with a short definition, e.g. {"topic_type": "Textual_and_Metatextual_Material", "label": "narrative structure", "definition": "how the narrative has been constructed"}.
+Then, in the same response, produce the "annotations", assigning topic labels only from your "label_inventory". If, while annotating, a chunk needs a label that is not yet in the inventory, add it to the inventory (with a definition) and use it.
+The topic type values are written in snake_case exactly as listed above (e.g. "Individual_Experience"). Normalize each topic label to lowercase snake_case (e.g. "narrative structure" -> "narrative_structure").
+Every annotation you output must use a label that is present in your "label_inventory", or "n/a" when no topic type has been assigned.
+The "label_inventory" you output may afterwards be reviewed and merged by another annotator, so keep definitions short and precise.

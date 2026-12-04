@@ -1,0 +1,28 @@
+Follow these guidelines for identifying and assigning a discourse act type to a chunk of text.
+When assigning a discourse act type choose from one of the following 11 labels:
+1."Statement":The most generic form of discourse, presenting some new information (a piece of news, story, opinion etc.).
+2."Question":A discourse act with a question or request. Because a Question can also introduce some idea or opinion, it can be responded to with acts other than an Answer.
+3."Answer":The most generic form of a discourse act responding to a Question.
+4."Agreement":A discourse act expressing agreement to some idea or opinion.
+5."Disagreement":A discourse act expressing disagreement, criticising, contradicting or objecting to some idea or opinion.
+6."Appreciation":A positive discourse act expressing thanks, appreciation, excitement, general positive feelings and personal pleasure or preferences about something.
+7."Negative Reaction":A negative discourse act, attacking, mocking, expressing hate, disgust, anger and general negative feelings and personal displeasure about something.
+8."Elaboration":A discourse act adding or expanding on information or an opinion expressed prior.
+9."Humour":A discourse act made just for the purpose of a joke, to get a laugh and not necessarily to add any new information.
+10."Evaluation":A discourse act expressing an assessment of quality of something (e.g. creative work).
+11."Suggestion":A discourse act expressing a correction, improvement, change, to an idea or action.
+Not all chunks contain discourse acts (e.g. titles, block quotes, links only) in these and any similar cases, assign the label "n/a".
+A block quote is a chunk whose text starts with ">". Block quotes quote other chunks, which will most likely have been annotated already, so assign them the label "n/a".
+If a chunk does contain a block quote of a previous chunk, you can use it for context when assigning the discourse act type of the subsequent chunk.
+If more than one of the 11 labels could apply to the same chunk, assign the one that appears first in the following precedence order:
+Question, Agreement, Disagreement, Suggestion, Evaluation, Appreciation, Negative Reaction, Humour, Answer, Elaboration, Statement.
+Apply the "n/a" rules below before applying this precedence order.
+In the merged table, if a post has been kept whole (i.e. only one row with a chunk_id containing the *_post source file prefix of that post) assign that whole post a "Statement" label.
+When considering which discourse act type to assign start by considering the chunk on its own, if more context is needed, consider the discourse act type of the previous chunk.
+In the merged table, "the previous chunk" means the previous chunk of the same comment (chunks sharing the same comment_id). For the first chunk of a comment, use the parent chunk identified via parent_id as context instead.
+In the merged table, remember that reddit comments exist in a thread structure so pay attention to the comment_id and parent_id to give context to the chunk under consideration.
+When looking at the parent_id:
+- ids that start with t1_ identify a comment
+- ids that start with t3_ identify a post
+If a chunk contains the text [removed] or [deleted] this means the comment was removed and in this case the label "n/a" must be assigned.
+If a chunk contains no discernible or meaningful content (e.g. "..." or "&#x200B;" or "[](#rengethink)") these and similar cases should be assigned the label "n/a".
