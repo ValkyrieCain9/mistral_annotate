@@ -1,0 +1,13 @@
+Textual_and_Metatextual_Material | character_analysis | discussion of individual characters and their traits
+Textual_and_Metatextual_Material | character_relationships | discussion of relationships between characters
+Textual_and_Metatextual_Material | directing_style | discussion of directing techniques and visual style
+Textual_and_Metatextual_Material | narrative_structure | discussion of plot structure, pacing, and storytelling
+Textual_and_Metatextual_Material | setting_description | discussion of the setting and environment
+Textual_and_Metatextual_Material | thematic_analysis | discussion of themes and underlying meanings
+Textual_and_Metatextual_Material | dialogue_analysis | discussion of dialogue choices and scriptwriting
+Individual_Experience | relatable_experience | expressions of relating or connecting to the experiences in the narrative
+Individual_Experience | personal_preference | expressions of personal taste and favorite elements
+Individual_Experience | emotional_response | descriptions of feelings evoked by the work
+Social_Impact | genre_comparison | comparisons with other works in the same genre
+Social_Impact | fandom_discourse | discussion of fan terminology and community concepts
+Social_Impact | production_context | discussion of production studios and industry context

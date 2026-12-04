@@ -1,0 +1,18 @@
+Individual_Experience | character_appreciation | expressions of liking or favoring specific characters
+Individual_Experience | enjoyment | expressions of pleasure or enjoyment from the work
+Individual_Experience | relatable_experience | expressions of relating or connecting to the experiences in the narrative
+Individual_Experience | watching_experience | descriptions of the personal experience of watching the work
+Social_Impact | genre_influence | comparisons with other works in the same genre or discussions of genre conventions
+Textual_and_Metatextual_Material | animation_scoring | discussion of music, soundtrack, or audio composition
+Textual_and_Metatextual_Material | background_art | discussion of background art or visual scenery
+Textual_and_Metatextual_Material | character_design | discussion of character appearance, outfits, or visual design
+Textual_and_Metatextual_Material | character_dynamic | discussion of relationships and interactions between characters
+Textual_and_Metatextual_Material | character_portrayal | discussion of how characters are depicted, their personality, or behavior
+Textual_and_Metatextual_Material | director | mention of the director or directing credits
+Textual_and_Metatextual_Material | narrative_structure | how the narrative has been constructed, pacing, or episodic structure
+Textual_and_Metatextual_Material | narrative_theme | discussion of themes, motifs, or philosophical concepts in the work
+Textual_and_Metatextual_Material | plot_summary | summary or synopsis of the plot
+Textual_and_Metatextual_Material | production | technical aspects of production including directing, animation, or voice acting
+Textual_and_Metatextual_Material | setting | discussion of the setting, location, or environment of the work
+Textual_and_Metatextual_Material | soundtrack | discussion of music or audio elements
+Textual_and_Metatextual_Material | technical_analysis | technical analysis of creative elements
